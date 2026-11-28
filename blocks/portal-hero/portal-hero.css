@@ -168,13 +168,17 @@ main > .section.portal-hero-container > .portal-hero-wrapper {
 }
 
 .portal-hero .portal-hero-inner:has(> .portal-hero-disclaimer:last-child) {
-  padding-bottom: 8px;
+  padding-bottom: 10px;
 }
 
 .portal-hero .portal-hero-disclaimer {
   margin: 20px 0 0;
   color: var(--color-gray-300, #ccc);
   font-size: 13px;
+}
+
+.portal-hero .portal-hero-disclaimer p {
+  margin: 0;
 }
 
 .portal-hero .portal-hero-disclaimer a:any-link {
