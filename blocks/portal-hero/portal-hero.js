@@ -15,7 +15,8 @@
  * Knowledge AI widget loader URL (…/flameback-widget-loader.js?apiKey=…), the
  * search row becomes a chat box that asks the widget via `fb-widget-ask`. The
  * key lives in DA metadata, not in code. Optional `chatbot-theme` sets
- * data-fb-theme. The search row's third cell is the disclaimer.
+ * data-fb-theme. The search row's third cell is the disclaimer,
+ * shown flush at the bottom of the dark band.
  *
  * Prompts render as suggested-question chips (no visible label; the prompts
  * row's first cell is their accessible name) under the search/chat box;
@@ -331,11 +332,12 @@ export default function decorate(block) {
   if (parts.greeting) inner.append(buildGreeting(parts.greeting));
   const chatSrc = getMetadata('chatbot-script');
   let form;
+  let disclaimer;
   if (parts.search) {
     if (chatSrc) {
       const chat = buildChat(parts.search, chatSrc);
-      [form] = chat;
-      inner.append(...chat);
+      [form, disclaimer] = chat;
+      inner.append(form);
     } else {
       form = buildSearch(parts.search);
       inner.append(form);
@@ -344,6 +346,7 @@ export default function decorate(block) {
   const prompts = (parts.prompts || chatSrc)
     && buildPrompts(parts.prompts, form, chatSrc);
   if (prompts) inner.append(prompts);
+  if (disclaimer) inner.append(disclaimer);
   block.replaceChildren(el('div', { class: 'portal-hero-band' }, inner));
   if (parts.quicklinks) {
     block.append(el(
