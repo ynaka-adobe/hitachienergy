@@ -371,6 +371,23 @@
               ]
             }
           }
+        },
+        {
+          "title": "ALM Courses",
+          "id": "alm-courses",
+          "model": "alm-courses",
+          "plugins": {
+            "da": {
+              "name": "alm-courses",
+              "unsafeHTML": "<div class=\"alm-courses\"><div><div><p>limit</p></div><div><p class=\"alm-courses-limit\">8</p></div></div><div><div><p>image</p></div><div><p>Course title</p></div><div><p>Short description</p></div><div><p>1h 30m</p></div><div><p><a href=\"https://learningmanager.adobe.com/\">View course</a></p></div></div></div>",
+              "fields": [
+                {
+                  "name": "limit",
+                  "selector": "p.alm-courses-limit"
+                }
+              ]
+            }
+          }
         }
       ]
     },

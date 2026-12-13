@@ -9,6 +9,7 @@
     "id": "section",
     "components": [
       "accordion",
+      "alm-courses",
       "cards",
       "carousel",
       "columns",

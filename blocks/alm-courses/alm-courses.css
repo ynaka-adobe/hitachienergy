@@ -1,0 +1,148 @@
+.alm-courses .alm-courses-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.alm-courses .alm-courses-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-white);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+}
+
+.alm-courses .alm-courses-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--color-gray-100);
+  line-height: 0;
+}
+
+.alm-courses .alm-courses-image picture,
+.alm-courses .alm-courses-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.alm-courses .alm-courses-image img {
+  object-fit: cover;
+}
+
+.alm-courses .alm-courses-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+}
+
+.alm-courses .alm-courses-body h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.alm-courses .alm-courses-description {
+  display: -webkit-box;
+  margin: 12px 0 0;
+  overflow: hidden;
+  color: var(--color-gray-700, #4d4d4d);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.alm-courses .alm-courses-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.alm-courses .alm-courses-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--color-gray-50);
+  color: var(--color-gray-900);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.alm-courses .alm-courses-duration::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.alm-courses a.alm-courses-link:any-link {
+  color: var(--color-primary-500);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.alm-courses a.alm-courses-link::after {
+  content: ' \2197';
+}
+
+.alm-courses a.alm-courses-link:hover {
+  text-decoration: underline;
+}
+
+.alm-courses .alm-courses-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.alm-courses .alm-courses-empty {
+  margin: 0;
+  padding: 24px;
+  background: var(--color-gray-50);
+}
+
+/* loading skeleton */
+.alm-courses .alm-courses-skeleton .alm-courses-body span {
+  display: block;
+  height: 14px;
+  margin-top: 10px;
+  background: var(--color-gray-100);
+  animation: alm-courses-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.alm-courses .alm-courses-skeleton .alm-courses-body span:first-child {
+  width: 70%;
+  height: 20px;
+  margin-top: 0;
+}
+
+.alm-courses .alm-courses-skeleton .alm-courses-body span:last-child {
+  width: 40%;
+}
+
+@keyframes alm-courses-pulse {
+  to { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alm-courses .alm-courses-skeleton .alm-courses-body span {
+    animation: none;
+  }
+}

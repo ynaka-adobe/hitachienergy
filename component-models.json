@@ -5002,5 +5002,17 @@
         "valueType": "string"
       }
     ]
+  },
+  {
+    "id": "alm-courses",
+    "fields": [
+      {
+        "component": "number",
+        "name": "limit",
+        "label": "Number of courses",
+        "value": 8,
+        "valueType": "number"
+      }
+    ]
   }
 ]
