@@ -173,4 +173,15 @@ main > .section.portal-panels-container {
   .portal-panels {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  /* four panels: 2x2 so none is left alone on a second row */
+  .portal-panels:has(> .portal-panels-panel:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 1200px) {
+  .portal-panels:has(> .portal-panels-panel:nth-child(4):last-child) {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
